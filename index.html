@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proposta de Estruturação Digital · Influência Ética</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#12151C;
+    --ink-2:#1A1F29;
+    --ink-3:#232936;
+    --paper:#EDE8DC;
+    --paper-dim:#DCD4C2;
+    --brass:#C6A05C;
+    --brass-soft:#8C723F;
+    --ash:#98A0AC;
+    --ash-dim:#5C6472;
+    --sage:#7C9678;
+    --line: rgba(237,232,220,0.14);
+    --line-strong: rgba(237,232,220,0.28);
+    --serif: "Fraunces", serif;
+    --sans: "IBM Plex Sans", sans-serif;
+    --mono: "IBM Plex Mono", monospace;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ink);
+    color:var(--paper);
+    font-family:var(--sans);
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001ms !important; transition-duration:0.001ms !important;}
+  }
+
+  ::selection{ background:var(--brass); color:var(--ink); }
+
+  a{ color:inherit; }
+
+  .wrap{ max-width:920px; margin:0 auto; padding:0 32px; }
+  @media (max-width:640px){ .wrap{ padding:0 20px; } }
+
+  /* ---------- utility: seal / verified mark, the signature motif ---------- */
+  .seal{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    width:34px; height:34px;
+    border-radius:50%;
+    border:1px solid var(--brass);
+    color:var(--brass);
+    flex:none;
+    position:relative;
+  }
+  .seal::before{
+    content:"";
+    position:absolute;
+    inset:4px;
+    border-radius:50%;
+    border:1px dashed var(--brass-soft);
+    opacity:0.7;
+  }
+  .seal svg{ width:14px; height:14px; position:relative; z-index:1; }
+
+  /* ---------- topbar ---------- */
+  .topbar{
+    position:sticky; top:0; z-index:50;
+    background:rgba(18,21,28,0.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar-inner{
+    max-width:920px; margin:0 auto; padding:16px 32px;
+    display:flex; align-items:center; justify-content:space-between;
+    font-family:var(--mono); font-size:11.5px; letter-spacing:0.06em; text-transform:uppercase;
+    color:var(--ash);
+  }
+  @media (max-width:640px){ .topbar-inner{ padding:14px 20px; } .topbar-doc{display:none;} }
+  .topbar-brand{ color:var(--paper); }
+  .topbar-doc{ color:var(--ash-dim); }
+
+  /* ---------- cover ---------- */
+  .cover{
+    min-height:92vh;
+    display:flex; flex-direction:column; justify-content:center;
+    padding:96px 0 72px;
+    position:relative;
+    overflow:hidden;
+  }
+  .cover::before{
+    content:"";
+    position:absolute; inset:0;
+    background:
+      radial-gradient(700px 420px at 82% -10%, rgba(198,160,92,0.14), transparent 60%),
+      radial-gradient(600px 500px at -10% 110%, rgba(124,150,120,0.08), transparent 60%);
+    pointer-events:none;
+  }
+  .cover-eyebrow{
+    font-family:var(--mono); font-size:12px; letter-spacing:0.14em; text-transform:uppercase;
+    color:var(--brass); display:flex; align-items:center; gap:10px; margin-bottom:28px;
+    opacity:0; animation:rise 0.8s ease forwards 0.1s;
+  }
+  .cover-eyebrow .rule{ width:40px; height:1px; background:var(--brass-soft); }
+  .cover h1{
+    font-family:var(--serif); font-weight:500; font-optical-sizing:auto;
+    font-size:clamp(34px, 5.6vw, 62px);
+    line-height:1.08; letter-spacing:-0.01em;
+    max-width:16ch;
+    opacity:0; animation:rise 0.9s ease forwards 0.22s;
+  }
+  .cover h1 em{ font-style:italic; color:var(--brass); font-weight:300; }
+  .cover-sub{
+    margin-top:26px; max-width:46ch;
+    color:var(--ash); font-size:17px; line-height:1.6;
+    opacity:0; animation:rise 0.9s ease forwards 0.36s;
+  }
+  @keyframes rise{ from{ opacity:0; transform:translateY(14px);} to{ opacity:1; transform:translateY(0);} }
+
+  .cover-meta{
+    margin-top:56px;
+    display:grid; grid-template-columns:repeat(4,1fr); gap:0;
+    border-top:1px solid var(--line-strong);
+    opacity:0; animation:rise 0.9s ease forwards 0.5s;
+  }
+  @media (max-width:640px){ .cover-meta{ grid-template-columns:repeat(2,1fr); } }
+  .cover-meta div{ padding:18px 20px 0 0; }
+  .cover-meta div:not(:last-child){ border-right:1px solid var(--line); }
+  @media (max-width:640px){ .cover-meta div:nth-child(2n){ border-right:none; } }
+  .cover-meta .lbl{ font-family:var(--mono); font-size:10.5px; text-transform:uppercase; letter-spacing:0.08em; color:var(--ash-dim); margin-bottom:6px; }
+  .cover-meta .val{ font-size:14.5px; color:var(--paper); }
+
+  /* ---------- section shell ---------- */
+  section.doc{ padding:88px 0; border-top:1px solid var(--line); }
+  section.doc.alt{ background:var(--ink-2); }
+  .sec-head{ display:flex; align-items:baseline; gap:18px; margin-bottom:44px; }
+  .sec-num{ font-family:var(--mono); font-size:13px; color:var(--brass); letter-spacing:0.05em; }
+  .sec-head h2{ font-family:var(--serif); font-weight:500; font-size:clamp(26px,3.4vw,36px); letter-spacing:-0.01em; }
+  .sec-kicker{
+    font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:0.1em;
+    color:var(--ash-dim); margin-bottom:14px;
+  }
+  .lede{ max-width:62ch; color:var(--ash); font-size:16.5px; line-height:1.7; margin-bottom:8px; }
+
+  /* ---------- context / diagnosis ---------- */
+  .diag-grid{ display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--line); margin-top:40px; border:1px solid var(--line); }
+  @media (max-width:700px){ .diag-grid{ grid-template-columns:1fr; } }
+  .diag-cell{ background:var(--ink); padding:28px 26px; }
+  .diag-cell h3{ font-family:var(--sans); font-weight:600; font-size:14.5px; color:var(--paper); margin-bottom:10px; }
+  .diag-cell p{ color:var(--ash); font-size:14.5px; line-height:1.65; }
+
+  /* ---------- deliverables ---------- */
+  .deliv{ margin-top:8px; }
+  .deliv-item{
+    display:grid; grid-template-columns:34px 1fr; gap:20px;
+    padding:26px 0; border-top:1px solid var(--line);
+  }
+  .deliv-item:last-child{ border-bottom:1px solid var(--line); }
+  .deliv-item h3{ font-family:var(--serif); font-weight:500; font-size:19px; color:var(--paper); margin-bottom:8px; }
+  .deliv-item p{ color:var(--ash); font-size:14.5px; line-height:1.65; max-width:60ch; }
+  .deliv-tags{ margin-top:12px; display:flex; gap:8px; flex-wrap:wrap; }
+  .tag{
+    font-family:var(--mono); font-size:10.5px; text-transform:uppercase; letter-spacing:0.05em;
+    color:var(--brass); border:1px solid var(--brass-soft); padding:4px 9px; border-radius:2px;
+  }
+
+  /* ---------- timeline ---------- */
+  .timeline{ margin-top:12px; }
+  .tl-row{
+    display:grid; grid-template-columns:120px 1fr; gap:24px;
+    padding:22px 0; border-top:1px solid var(--line);
+    align-items:start;
+  }
+  .tl-row:last-child{ border-bottom:1px solid var(--line); }
+  .tl-phase{ font-family:var(--mono); font-size:12px; color:var(--brass); padding-top:2px; }
+  .tl-body h3{ font-family:var(--sans); font-weight:600; font-size:15.5px; color:var(--paper); margin-bottom:6px; }
+  .tl-body p{ color:var(--ash); font-size:14px; line-height:1.6; max-width:56ch; }
+
+  /* ---------- investment ---------- */
+  .anchor-card{ border:1px solid var(--line); padding:36px 32px; text-align:center; }
+  .risk-badge{
+    display:inline-flex; align-items:center; gap:7px;
+    font-family:var(--mono); font-size:10.5px; text-transform:uppercase; letter-spacing:0.07em;
+    color:#D08B6C; border:1px solid #8C5642; padding:6px 13px; border-radius:2px; margin-bottom:20px;
+  }
+  .risk-badge svg{ width:12px; height:12px; }
+  .anchor-label{ font-size:13.5px; color:var(--ash); margin-bottom:10px; }
+  .anchor-price{ font-family:var(--mono); font-size:22px; color:var(--ash-dim); text-decoration:line-through; text-decoration-color:#8C5642; }
+  .anchor-price span{ font-size:13px; text-decoration:none; display:block; color:var(--ash-dim); margin-top:6px; }
+
+  .anchor-arrow{ width:1px; height:44px; background:var(--line-strong); margin:0 auto; position:relative; }
+  .anchor-arrow::after{
+    content:"↓"; position:absolute; bottom:-14px; left:50%; transform:translateX(-50%);
+    color:var(--brass); font-size:18px; line-height:1;
+  }
+
+  .final-card{ border:1px solid var(--brass); background:var(--ink-3); padding:44px 32px; text-align:center; }
+  .final-eyebrow{ font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:0.08em; color:var(--brass); margin-bottom:14px; }
+  .final-price{ font-family:var(--serif); font-weight:500; font-size:clamp(38px,5.2vw,56px); color:var(--paper); }
+  .final-price sup{ font-size:0.4em; color:var(--brass); top:-0.6em; }
+  .final-terms{ display:flex; justify-content:center; gap:36px; margin-top:30px; flex-wrap:wrap; }
+  .final-terms .t-lbl{ font-family:var(--mono); font-size:10.5px; text-transform:uppercase; letter-spacing:0.06em; color:var(--ash-dim); margin-bottom:6px; }
+  .final-terms .t-val{ font-size:14px; color:var(--paper); }
+
+  .included-list{ margin-top:44px; }
+  .included-list h3{ font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:0.08em; color:var(--ash-dim); margin-bottom:18px; }
+  .included-grid{ display:grid; grid-template-columns:1fr 1fr; gap:12px 28px; }
+  @media (max-width:640px){ .included-grid{ grid-template-columns:1fr; } }
+  .included-item{ display:flex; gap:10px; align-items:flex-start; font-size:14px; color:var(--ash); line-height:1.55; }
+  .included-item svg{ width:14px; height:14px; color:var(--sage); flex:none; margin-top:3px; }
+
+  .media-box{ margin-top:48px; border:1px dashed var(--line-strong); padding:30px 30px; }
+  .media-box h3{ font-family:var(--sans); font-weight:600; font-size:15px; color:var(--paper); margin-bottom:10px; }
+  .media-box p{ color:var(--ash); font-size:14px; line-height:1.65; max-width:62ch; }
+  .media-split{ display:flex; gap:48px; margin-top:20px; flex-wrap:wrap; }
+  .media-split .m-val{ font-family:var(--mono); font-size:18px; color:var(--brass); }
+  .media-split .m-lbl{ font-family:var(--sans); font-size:12px; color:var(--ash-dim); margin-top:4px; }
+  .invest-note{ margin-top:22px; font-size:13px; color:var(--ash-dim); font-style:italic; }
+
+  /* ---------- about ---------- */
+  .about-row{ display:grid; grid-template-columns:120px 1fr; gap:32px; align-items:start; margin-top:8px; }
+  @media (max-width:640px){ .about-row{ grid-template-columns:1fr; } }
+  .about-mark{
+    width:96px; height:96px; border-radius:50%;
+    border:1px solid var(--brass);
+    display:flex; align-items:center; justify-content:center;
+    font-family:var(--serif); font-size:30px; color:var(--brass);
+    position:relative;
+  }
+  .about-mark::before{ content:""; position:absolute; inset:8px; border-radius:50%; border:1px dashed var(--brass-soft); opacity:0.6; }
+  .about-copy p{ color:var(--ash); font-size:15.5px; line-height:1.75; margin-bottom:14px; max-width:60ch; }
+  .about-copy strong{ color:var(--paper); font-weight:600; }
+
+  /* ---------- close / signature ---------- */
+  .close{ text-align:center; padding:110px 0 100px; }
+  .close .seal-big{
+    width:78px; height:78px; margin:0 auto 30px;
+    border-radius:50%; border:1px solid var(--brass);
+    display:flex; align-items:center; justify-content:center; position:relative;
+  }
+  .close .seal-big::before{ content:""; position:absolute; inset:9px; border-radius:50%; border:1px dashed var(--brass-soft); }
+  .close .seal-big svg{ width:26px; height:26px; color:var(--brass); }
+  .close h2{ font-family:var(--serif); font-weight:500; font-size:clamp(26px,4vw,40px); max-width:18ch; margin:0 auto 18px; line-height:1.15; }
+  .close p{ color:var(--ash); max-width:48ch; margin:0 auto 40px; font-size:15.5px; line-height:1.7; }
+  .cta-row{ display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
+  .btn{
+    font-family:var(--sans); font-weight:600; font-size:14.5px;
+    padding:14px 28px; border-radius:2px; cursor:pointer; border:1px solid transparent;
+    transition:transform 0.15s ease, background 0.2s ease;
+  }
+  .btn:hover{ transform:translateY(-1px); }
+  .btn:focus-visible{ outline:2px solid var(--brass); outline-offset:3px; }
+  .btn-primary{ background:var(--brass); color:var(--ink); }
+  .btn-primary:hover{ background:#D4AE6C; }
+  .btn-ghost{ background:transparent; border-color:var(--line-strong); color:var(--paper); }
+  .btn-ghost:hover{ border-color:var(--brass); }
+
+  .sign-block{
+    margin-top:80px; padding-top:36px; border-top:1px solid var(--line);
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:24px;
+    text-align:left;
+  }
+  .sign-col .lbl{ font-family:var(--mono); font-size:10.5px; text-transform:uppercase; letter-spacing:0.08em; color:var(--ash-dim); margin-bottom:8px; }
+  .sign-name{ font-family:var(--serif); font-style:italic; font-size:22px; color:var(--paper); }
+  .sign-role{ font-size:13px; color:var(--ash); margin-top:4px; }
+
+  footer{ padding:36px 0 60px; border-top:1px solid var(--line); }
+  .foot-inner{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; font-family:var(--mono); font-size:11px; color:var(--ash-dim); letter-spacing:0.03em; }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <span class="topbar-brand">André Luis · Tráfego &amp; Performance</span>
+    <span class="topbar-doc">Proposta Nº AL-2026-014 · Confidencial</span>
+  </div>
+</div>
+
+<header class="cover">
+  <div class="wrap">
+    <div class="cover-eyebrow"><span class="rule"></span> Proposta de estruturação digital</div>
+    <h1>Influência Ética: confiança verificável, <em>de ponta a ponta.</em></h1>
+    <p class="cover-sub">Uma proposta para transformar a operação digital da Influência Ética, do domínio ao motor de busca, da landing page à forma como inteligências artificiais respondem sobre a marca.</p>
+
+    <div class="cover-meta">
+      <div><div class="lbl">Preparado para</div><div class="val">Influência Ética</div></div>
+      <div><div class="lbl">Preparado por</div><div class="val">André Luis</div></div>
+      <div><div class="lbl">Função</div><div class="val">Analista de Tráfego e Performance</div></div>
+      <div><div class="lbl">Validade</div><div class="val">15 dias corridos</div></div>
+    </div>
+  </div>
+</header>
+
+<section class="doc" id="contexto">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">01</span><h2>Ponto de partida</h2></div>
+    <p class="lede">Antes de propor qualquer entrega, um diagnóstico direto da operação atual, porque toda a estratégia abaixo nasce dele, não o contrário.</p>
+
+    <div class="diag-grid">
+      <div class="diag-cell">
+        <h3>O que existe hoje</h3>
+        <p>Uma única landing page de conversão, sem site institucional por trás. Boa para tráfego pago quente, mas sem base para busca orgânica e sem espaço para responder às perguntas que um visitante cético faz antes de comprar.</p>
+      </div>
+      <div class="diag-cell">
+        <h3>O que falta</h3>
+        <p>CNPJ, endereço e política de privacidade visíveis. Depoimentos reais de alunos. Uma página que resista à checagem de quem pesquisa "Raul Wollmann" ou "Influência Ética" antes de decidir.</p>
+      </div>
+      <div class="diag-cell">
+        <h3>O ativo mais forte</h3>
+        <p>A credencial de Cialdini Certified Trainer é real e verificável no diretório oficial do Cialdini Institute, hoje subutilizada como prova de confiança na própria página.</p>
+      </div>
+      <div class="diag-cell">
+        <h3>A oportunidade</h3>
+        <p>Nenhum concorrente direto no nicho brasileiro está estruturado para aparecer em respostas de IA generativa (ChatGPT, Perplexity, Gemini). Quem chegar primeiro, fica.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="doc alt" id="escopo">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">02</span><h2>Escopo de entregas</h2></div>
+    <p class="lede">Sete frentes, desenhadas para funcionar como um sistema único, não como peças soltas.</p>
+
+    <div class="deliv">
+      <div class="deliv-item">
+        <span class="seal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+        <div>
+          <h3>Gestão de performance em tráfego pago</h3>
+          <p>Frente principal da proposta: estruturação e operação diária das campanhas de Google Ads e Meta Ads, com segmentação por camada de funil, testes de criativo/copy, otimização contínua de custo por lead e relatório de performance vinculado às demais entregas (site, SEO e GEO trabalhando juntos para baixar o custo de aquisição).</p>
+          <div class="deliv-tags"><span class="tag">Google Ads</span><span class="tag">Meta Ads</span><span class="tag">Performance</span></div>
+        </div>
+      </div>
+
+      <div class="deliv-item">
+        <span class="seal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+        <div>
+          <h3>Site institucional completo</h3>
+          <p>Arquitetura de páginas própria (Home, Sobre, Metodologia, Para Empresas, Depoimentos, Blog, FAQ, Contato, páginas legais), substituindo a landing page única atual por uma estrutura que gera confiança e sustenta SEO de longo prazo.</p>
+          <div class="deliv-tags"><span class="tag">Home</span><span class="tag">Sobre</span><span class="tag">Metodologia</span><span class="tag">Blog</span><span class="tag">FAQ</span></div>
+        </div>
+      </div>
+
+      <div class="deliv-item">
+        <span class="seal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+        <div>
+          <h3>Landing page de conversão (recriada)</h3>
+          <p>Reconstrução da página de vendas do Cialdini Practitioner: separação clara entre citações sobre o livro e prova social real, escassez quantificada, credencial verificável em destaque, direito de arrependimento explícito.</p>
+          <div class="deliv-tags"><span class="tag">Copy</span><span class="tag">CRO</span><span class="tag">Confiança</span></div>
+        </div>
+      </div>
+
+      <div class="deliv-item">
+        <span class="seal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+        <div>
+          <h3>Hospedagem e infraestrutura na Hostinger</h3>
+          <p>Migração e configuração completa do domínio na Hostinger: DNS, certificado SSL, e-mail profissional, backups automáticos e ambiente otimizado para performance (Core Web Vitals).</p>
+          <div class="deliv-tags"><span class="tag">DNS</span><span class="tag">SSL</span><span class="tag">Performance</span></div>
+        </div>
+      </div>
+
+      <div class="deliv-item">
+        <span class="seal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+        <div>
+          <h3>SEO orgânico e mapa de palavras-chave</h3>
+          <p>Priorização por camada de funil (marca, metodologia, comercial, corporativo) e os primeiros artigos do cluster "Princípios de Cialdini", o ativo de conteúdo com maior potencial de autoridade orgânica.</p>
+          <div class="deliv-tags"><span class="tag">Keywords</span><span class="tag">Conteúdo</span><span class="tag">Clusters</span></div>
+        </div>
+      </div>
+
+      <div class="deliv-item">
+        <span class="seal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+        <div>
+          <h3>GEO: posicionamento em respostas de IA</h3>
+          <p>Schema markup (Organization, Person, FAQPage, Course), conteúdo em formato de "cápsula de resposta" e auditoria mensal de como ChatGPT, Perplexity, Gemini e Claude respondem sobre a marca.</p>
+          <div class="deliv-tags"><span class="tag">Schema</span><span class="tag">JSON-LD</span><span class="tag">Auditoria</span></div>
+        </div>
+      </div>
+
+      <div class="deliv-item">
+        <span class="seal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+        <div>
+          <h3>Conformidade e governança</h3>
+          <p>Roteiro de adequação à LGPD e ao Código de Defesa do Consumidor, checklist de verificação de conteúdo antes de publicar, e plano de resposta a questionamentos públicos, encaminhados para validação jurídica.</p>
+          <div class="deliv-tags"><span class="tag">LGPD</span><span class="tag">CDC</span><span class="tag">Governança</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="doc" id="cronograma">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">03</span><h2>Cronograma</h2></div>
+    <p class="lede">Quatro fases sequenciais, a ordem importa: confiança antes de escala, estrutura antes de tráfego.</p>
+
+    <div class="timeline">
+      <div class="tl-row">
+        <div class="tl-phase">Fase 1<br>Semana 1–2</div>
+        <div class="tl-body">
+          <h3>Fundação</h3>
+          <p>Site institucional (Home, Sobre, páginas legais), migração para Hostinger, schema markup base, política de privacidade e termos.</p>
+        </div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-phase">Fase 2<br>Semana 3–4</div>
+        <div class="tl-body">
+          <h3>Conversão</h3>
+          <p>Recriação da landing page de vendas, FAQ com schema, ajustes de compliance no funil de captação (LGPD, direito de arrependimento).</p>
+        </div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-phase">Fase 3<br>Semana 5–8</div>
+        <div class="tl-body">
+          <h3>Autoridade</h3>
+          <p>Página de Metodologia, primeiros artigos do cluster "Princípios de Cialdini", auditoria inicial de GEO (linha de base).</p>
+        </div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-phase">Fase 4<br>Contínuo</div>
+        <div class="tl-body">
+          <h3>Performance</h3>
+          <p>Gestão de tráfego pago (Meta, Google, LinkedIn), expansão do blog, auditoria mensal de GEO e relatório de KPIs.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="doc alt" id="investimento">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">04</span><h2>Investimento</h2></div>
+    <p class="lede">Estrutura modular, cada frente pode ser contratada separadamente ou como pacote único.</p>
+
+    <div class="anchor-card">
+      <div class="risk-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/></svg>
+        Risco de contratar fragmentado
+      </div>
+      <div class="anchor-label">Valor médio de mercado para este escopo completo: site, SEO, GEO, compliance e gestão de tráfego contratados separadamente, com agências distintas</div>
+      <div class="anchor-price">R$ 3.800,00 <span>/mês, somando os serviços isoladamente, sem contar o retrabalho de integrar fornecedores diferentes</span></div>
+    </div>
+
+    <div class="anchor-arrow"></div>
+
+    <div class="final-card" style="margin-top:44px;">
+      <div class="final-eyebrow">Pacote integrado para Influência Ética</div>
+      <div class="final-price">R$ 1.680<sup>,00</sup> <span style="font-size:0.35em; color:var(--ash); font-family:var(--sans);">/mês</span></div>
+      <div class="final-terms">
+        <div><div class="t-lbl">Contrato inicial</div><div class="t-val">4 meses</div></div>
+        <div><div class="t-lbl">Reajuste</div><div class="t-val">Conforme resultado entregue</div></div>
+        <div><div class="t-lbl">Escopo</div><div class="t-val">Todas as 6 frentes, integradas</div></div>
+      </div>
+    </div>
+
+    <div class="included-list">
+      <h3>Incluso no valor mensal</h3>
+      <div class="included-grid">
+        <div class="included-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Site institucional completo</div>
+        <div class="included-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Landing page de conversão recriada</div>
+        <div class="included-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Hospedagem e infraestrutura na Hostinger</div>
+        <div class="included-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> SEO orgânico + mapa de palavras-chave</div>
+        <div class="included-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> GEO: schema markup e auditoria de IA</div>
+        <div class="included-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Conformidade e governança (LGPD/CDC)</div>
+        <div class="included-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Gestão de campanhas (Google + Meta Ads)</div>
+        <div class="included-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Relatório mensal de performance e KPIs</div>
+      </div>
+    </div>
+
+    <div class="media-box">
+      <h3>Verba de mídia (investimento em anúncios): à parte</h3>
+      <p>Valor pago diretamente às plataformas (Google e Meta), não incluso nos honorários acima. Início recomendado com orçamento enxuto para calibrar performance antes de escalar.</p>
+      <div class="media-split">
+        <div><div class="m-val">R$ 25,00 / dia</div><div class="m-lbl">Google Ads</div></div>
+        <div><div class="m-val">R$ 25,00 / dia</div><div class="m-lbl">Meta Ads</div></div>
+        <div><div class="m-val">≈ R$ 1.500,00 / mês</div><div class="m-lbl">Verba total estimada (30 dias, ambas as plataformas)</div></div>
+      </div>
+    </div>
+
+    <p class="invest-note">Valor médio de mercado estimado com base em referências do setor para escopo equivalente. Pagamento dos honorários sugerido: mensal, com primeira parcela no início do contrato.</p>
+  </div>
+</section>
+
+<section class="doc" id="sobre-mim">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">05</span><h2>Quem executa</h2></div>
+    <div class="about-row">
+      <div class="about-mark">AL</div>
+      <div class="about-copy">
+        <p><strong>André Luis</strong> é Analista de Tráfego e Performance, responsável por estruturar operações de aquisição digital do zero, da arquitetura do site à gestão de campanhas, passando por SEO técnico e, mais recentemente, pelo posicionamento de marcas em respostas de inteligência artificial (GEO).</p>
+        <p>A abordagem aqui não parte da mídia paga: parte da confiança. Uma operação só escala com solidez quando a base, site, conteúdo, credenciais verificáveis, conformidade legal, está pronta para resistir ao mesmo escrutínio que qualquer cliente, jornalista ou IA generativa vai aplicar antes de recomendar a marca.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="close" id="proximos-passos">
+  <div class="wrap">
+    <div class="seal-big"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+    <h2>Pronto para estruturar a confiança que sustenta a venda.</h2>
+    <p>Esta proposta é o ponto de partida da conversa, não um contrato fechado. Todos os prazos e valores podem ser ajustados conforme prioridade e orçamento.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://wa.me/5561991445526?text=Ol%C3%A1%2C%20Andr%C3%A9%21%20Vi%20a%20proposta%20de%20estrutura%C3%A7%C3%A3o%20digital%20da%20Influ%C3%AAncia%20%C3%89tica%20e%20quero%20fechar%20o%20pacote%20%28R%24%201.680%2C00/m%C3%AAs%2C%20contrato%20inicial%20de%204%20meses%29.%20Vamos%20alinhar%20os%20pr%C3%B3ximos%20passos%3F" target="_blank" rel="noopener" style="text-decoration:none; display:inline-block;">Aprovar proposta</a>
+      <a class="btn btn-ghost" href="https://wa.me/5561991445526?text=Ol%C3%A1%2C%20Andr%C3%A9%2C%20vi%20a%20proposta%20da%20Influ%C3%AAncia%20%C3%89tica%20e%20tenho%20algumas%20d%C3%BAvidas%20antes%20de%20fechar." target="_blank" rel="noopener" style="text-decoration:none; display:inline-block;">Tenho dúvidas</a>
+    </div>
+
+    <div class="sign-block">
+      <div class="sign-col">
+        <div class="lbl">Apresentado por</div>
+        <div class="sign-name">André Luis</div>
+        <div class="sign-role">Analista de Tráfego e Performance</div>
+      </div>
+      <div class="sign-col">
+        <div class="lbl">Documento</div>
+        <div class="sign-role">Proposta Nº AL-2026-014</div>
+        <div class="sign-role">Emitida em julho de 2026</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-inner">
+    <span>Influência Ética × André Luis</span>
+    <span>Documento confidencial, uso restrito ao destinatário</span>
+  </div>
+</footer>
+
+</body>
+</html>
